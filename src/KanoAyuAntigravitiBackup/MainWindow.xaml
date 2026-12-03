@@ -1,0 +1,78 @@
+<Window x:Class="KanoAyuAntigravitiBackup.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:KanoAyuAntigravitiBackup.ViewModels"
+        xmlns:views="clr-namespace:KanoAyuAntigravitiBackup.Views"
+        xmlns:conv="clr-namespace:KanoAyuAntigravitiBackup.Converters"
+        mc:Ignorable="d"
+        Title="KanoAyu Antigravity Backup" 
+        Icon="Resources/app.ico"
+        Height="720" Width="1100" 
+        MinHeight="600" MinWidth="900"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBrush}">
+
+    <Window.Resources>
+        <conv:EnumToBooleanConverter x:Key="EnumToBoolConv"/>
+
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <views:DashboardView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:HistoryViewModel}">
+            <views:HistoryView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TemplateViewModel}">
+            <views:TemplateView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <views:SettingsView/>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- サイドバー -->
+        <Border Grid.Column="0" Background="{StaticResource SidebarBgBrush}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- アプリタイトル -->
+                <StackPanel Grid.Row="0" Margin="20,24,20,20">
+                    <TextBlock Text="KanoAyu Backup" FontSize="18" FontWeight="Bold" Foreground="{StaticResource SidebarTextActiveBrush}"/>
+                    <TextBlock Text="for Google Antigravity" FontSize="11" Foreground="{StaticResource SidebarTextInactiveBrush}" Margin="0,2,0,0"/>
+                </StackPanel>
+
+                <!-- ナビゲーションメニュー -->
+                <StackPanel Grid.Row="1" Margin="8,0">
+                    <RadioButton GroupName="NavigationGroup" Content="📊  ダッシュボード" Style="{StaticResource SidebarButtonStyle}"
+                                 IsChecked="{Binding CurrentTab, Converter={StaticResource EnumToBoolConv}, ConverterParameter=Dashboard}"/>
+                    <RadioButton GroupName="NavigationGroup" Content="🕒  履歴 &amp; 復元" Style="{StaticResource SidebarButtonStyle}"
+                                 IsChecked="{Binding CurrentTab, Converter={StaticResource EnumToBoolConv}, ConverterParameter=History}"/>
+                    <RadioButton GroupName="NavigationGroup" Content="✨  プロンプト管理" Style="{StaticResource SidebarButtonStyle}"
+                                 IsChecked="{Binding CurrentTab, Converter={StaticResource EnumToBoolConv}, ConverterParameter=Templates}"/>
+                    <RadioButton GroupName="NavigationGroup" Content="⚙️  環境設定" Style="{StaticResource SidebarButtonStyle}"
+                                 IsChecked="{Binding CurrentTab, Converter={StaticResource EnumToBoolConv}, ConverterParameter=Settings}"/>
+                </StackPanel>
+
+                <!-- フッターバージョン情報 -->
+                <StackPanel Grid.Row="2" Margin="20,16">
+                    <TextBlock Text="KanoAyu Backup v1.0" FontSize="11" Foreground="{StaticResource SidebarTextInactiveBrush}"/>
+                    <TextBlock Text="Windows / Mac 相互互換" FontSize="10" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- メインコンテンツ表示エリア (ContentControlによる動的切り替え) -->
+        <ContentControl Grid.Column="1" Content="{Binding CurrentViewModel}" Focusable="False"/>
+    </Grid>
+</Window>
